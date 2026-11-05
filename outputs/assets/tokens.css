@@ -1,0 +1,224 @@
+/* C / Balanced：低噪声色层、4–8px 容器、固定状态语义与克制的关键微光 */
+:root {
+  color-scheme: dark;
+  --white-rgb: 255, 255, 255;
+  --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --sans: "Segoe UI Variable", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* C 稿取样色层 */
+  --bg: #08111c;
+  --bg-deep: #060d16;
+  --surface: #0d1825;
+  --surface-2: #111e2d;
+  --surface-3: #152334;
+  --card: #0d1825;
+  --ink: #e9f0f6;
+  --muted: #a6b4c3;
+  --faint: #8294a8;
+  --line: #213143;
+  --line-strong: #30465b;
+  --rail-bg: #09131f;
+  --rail-ink: #e9f0f6;
+  --overlay: rgba(4, 10, 17, .72);
+  --panel-bg: #0d1825;
+  --panel-border: #213143;
+  --panel-border-hover: #3c6275;
+  --body-bg: #08111c;
+  --grid-line: transparent;
+  --top-line: transparent;
+
+  /* 固定状态：灰 / 青 / 紫 / 绿 / 红 */
+  --accent: #63d3e9;
+  --accent-rgb: 99, 211, 233;
+  --accent-ink: #071820;
+  --accent-soft: #63d3e9;
+  --accent-dim: #3a8da1;
+  --green: #6dcc9e;
+  --green-deep: #6dcc9e;
+  --green-soft: #122b27;
+  --amber: #f0c875;
+  --red: #ef8992;
+  --violet: #b5a5eb;
+  --todo: #9aa8b7;
+  --doing: #63d3e9;
+  --review: #b5a5eb;
+  --done: #6dcc9e;
+  --rework: #ef8992;
+  --canceled: #8294a8;
+  --overtime: #b5a5eb;
+  --overtime-rgb: 181, 165, 235;
+  --done-rgb: 109, 204, 158;
+  --rework-rgb: 239, 137, 146;
+  --review-rgb: 181, 165, 235;
+  --todo-rgb: 154, 168, 183;
+  --canceled-rgb: 130, 148, 168;
+
+  /* 间距节奏 */
+  --space-0: 0;
+  --space-px: 1px;
+  --space-0-5: 2px;
+  --space-0-75: 3px;
+  --space-1: 4px;
+  --space-1-25: 5px;
+  --space-1-5: 6px;
+  --space-1-75: 7px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-4-75: 19px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-6-75: 27px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-11: 44px;
+
+  /* 圆角统一在 4–8px，状态胶囊与圆形头像除外 */
+  --radius: 6px;
+  --radius-2: 4px;
+  --radius-3: 4px;
+  --radius-6: 6px;
+  --radius-7: 6px;
+  --radius-8: 8px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+  --radius-bubble-ai: 6px;
+  --radius-bubble-user: 6px 6px 2px 6px;
+  --radius-receipt: 4px;
+  --radius-task-table: 0 0 6px 6px;
+
+  /* 字体层级 */
+  --text-8: 8px;
+  --text-8-5: 8.5px;
+  --text-9: 9px;
+  --text-9-5: 9.5px;
+  --text-10: 10px;
+  --text-10-5: 10.5px;
+  --text-11: 11px;
+  --text-11-5: 11.5px;
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-15: 15px;
+  --text-16: 16px;
+  --text-17: 17px;
+  --text-18: 18px;
+  --text-20: 20px;
+  --text-23: 23px;
+  --text-25: 25px;
+  --leading-body: 1.55;
+
+  /* 微光只保留给关键大数字与主按钮 */
+  --glow-accent: 0 0 8px rgba(var(--accent-rgb), .1);
+  --glow-overtime: none;
+  --numeric: #e9f0f6;
+  --numeric-glow: 0 0 12px rgba(var(--accent-rgb), .12);
+  --shadow: 0 8px 24px rgba(0, 0, 0, .18);
+  --shadow-card: none;
+  --shadow-panel: 0 8px 22px rgba(0, 0, 0, .16);
+  --shadow-composer: 0 -12px 24px rgba(0, 0, 0, .24);
+  --shadow-drawer: -16px 0 48px rgba(0, 0, 0, .32);
+  --shadow-modal: 0 20px 60px rgba(0, 0, 0, .36);
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, .24);
+  --ring-accent: 0 0 0 2px rgba(var(--accent-rgb), .13);
+  --inner-accent: inset 0 0 0 1px rgba(var(--accent-rgb), .08);
+  --inner-glow: none;
+  --panel-hover-glow: 0 0 0 rgba(var(--accent-rgb), 0);
+  --inner-task-hover: inset 0 0 0 1px rgba(var(--accent-rgb), .07);
+
+  /* 动画仅用于状态反馈 */
+  --ease: cubic-bezier(.2, .75, .25, 1);
+  --duration: 140ms;
+  --duration-base: 140ms;
+  --duration-slow: 180ms;
+  --duration-instant: .01ms;
+
+  /* 面板标题角标为唯一保留的装饰 */
+  --corner-size: 5px;
+  --corner-color: var(--accent);
+  --grid-size: 24px;
+  --section-bg: #0d1a27;
+  --section-cut: 0px;
+  --capacity-base: #63d3e9;
+  --button-primary-bg: #63d3e9;
+  --button-primary-shadow: 0 0 14px rgba(var(--accent-rgb), .16);
+  --scan-line: transparent;
+  --command-height: 56px;
+  --command-height-mobile: 48px;
+  --mobile-nav-height: 48px;
+  --rail-width: 72px;
+  --panel-cut: 0px;
+  --button-cut: 0px;
+  --panel-radius: 6px;
+  --composer-min-height: 76px;
+  --composer-max-height: 160px;
+  --composer-reserve: 160px;
+  --panel-tick: transparent;
+  --stage-glow: none;
+}
+
+/* 浅色主题仍是可访问备选；状态语义不变 */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f6f8;
+  --bg-deep: #e9eef2;
+  --surface: #ffffff;
+  --surface-2: #f3f6f8;
+  --surface-3: #e7edf1;
+  --card: #ffffff;
+  --ink: #172331;
+  --muted: #526274;
+  --faint: #66768a;
+  --line: #d5dee6;
+  --line-strong: #b8c6d2;
+  --accent: #187586;
+  --accent-rgb: 24, 117, 134;
+  --accent-ink: #ffffff;
+  --accent-soft: #176878;
+  --accent-dim: #74b9c4;
+  --green: #287b53;
+  --green-deep: #287b53;
+  --green-soft: #e5f4ed;
+  --amber: #99600b;
+  --red: #c83e50;
+  --violet: #7456a9;
+  --todo: #5c6f86;
+  --doing: #187586;
+  --review: #7456a9;
+  --done: #287b53;
+  --rework: #c83e50;
+  --canceled: #6e7b89;
+  --rail-bg: #edf2f5;
+  --rail-ink: #172331;
+  --overlay: rgba(23, 35, 49, .32);
+  --done-rgb: 40, 123, 83;
+  --rework-rgb: 200, 62, 80;
+  --review-rgb: 116, 86, 169;
+  --todo-rgb: 92, 111, 134;
+  --canceled-rgb: 110, 123, 137;
+  --shadow: 0 12px 32px rgba(30, 48, 64, .1);
+  --panel-bg: #ffffff;
+  --panel-border: #d5dee6;
+  --panel-border-hover: #187586;
+  --body-bg: #f3f6f8;
+  --corner-color: #187586;
+  --section-bg: #edf3f5;
+  --capacity-base: #187586;
+  --button-primary-bg: #187586;
+  --button-primary-shadow: 0 0 10px rgba(24, 117, 134, .12);
+  --numeric: #172331;
+  --numeric-glow: none;
+  --overtime: #7456a9;
+  --overtime-rgb: 116, 86, 169;
+  --panel-hover-glow: none;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --numeric-glow: none;
+    --panel-hover-glow: none;
+  }
+}

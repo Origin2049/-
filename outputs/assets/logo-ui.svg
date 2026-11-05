@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 60 500 440">
+  <defs>
+    <path id="sparkle-top" d="M0-100Q22-22 100 0Q22 22 0 110Q-22 22-100 0Q-22-22 0-100Z"/>
+    <path id="sparkle-side" d="M0-154.4Q22-22 100 0Q22 22 0 100Q-22 22-100 0Q-22-22 0-154.4Z"/>
+    <path id="sparkle-core" d="M0-52Q12-12 52 0Q12 12 0 52Q-12 12-52 0Q-12-12 0-52Z" fill="#fff"/>
+  </defs>
+  <g transform="translate(265 375) rotate(60.95)" fill="#1A2B54">
+    <use href="#sparkle-side"/>
+    <use href="#sparkle-core"/>
+  </g>
+  <g transform="translate(535 375) rotate(-60.95)" fill="#285B88">
+    <use href="#sparkle-side"/>
+    <use href="#sparkle-core"/>
+  </g>
+  <g transform="translate(400 190)" fill="#127B8C">
+    <use href="#sparkle-top"/>
+    <use href="#sparkle-core"/>
+  </g>
+</svg>

@@ -1,0 +1,211 @@
+/* PRISM / 流光玻璃：仅覆盖材质，不改变 C 版信息架构与密度 */
+:root {
+  --prism-panel-rgb: 13, 35, 58;
+  --prism-scrim-rgb: 4, 14, 26;
+  --prism-border-rgb: 218, 244, 255;
+  --prism-strength: .65;
+  --prism-panel-alpha: .743;
+  --prism-scrim-alpha: .247;
+  --prism-backdrop-visibility: 1;
+  --prism-panel-bg: rgba(var(--prism-panel-rgb), var(--prism-panel-alpha));
+  --prism-text-scrim: rgba(var(--prism-scrim-rgb), var(--prism-scrim-alpha));
+  --prism-radius-control: 12px;
+  --prism-radius-inner: 16px;
+  --prism-radius-panel: 22px;
+  --prism-radius-modal: 28px;
+  --prism-blur: 28px;
+  --avatar-size: 28px;
+  --avatar-size-sm: 24px;
+  --avatar-tray-bg: #fff;
+  --brand-mark-size: 32px;
+  --ink: #f4f8fc;
+  --muted: #c5d3df;
+  --faint: #becbd8;
+}
+:root[data-theme="light"] {
+  --prism-panel-rgb: 247, 250, 252;
+  --avatar-tray-bg: #CBD7DF;
+  --prism-scrim-rgb: 255, 255, 255;
+  --prism-border-rgb: 255, 255, 255;
+  --ink: #172331;
+  --muted: #465b6b;
+  --faint: #5c6d7a;
+}
+.logo-mark { display: block; width: 100%; height: 100%; object-fit: contain; }
+.brand-mark, .command-brand .brand-mark { width: var(--brand-mark-size); height: var(--brand-mark-size); padding: 3px; background: var(--avatar-tray-bg); }
+.ai-avatar { flex: 0 0 var(--avatar-size); width: var(--avatar-size); height: var(--avatar-size); padding: 3px; border-radius: 50%; background: var(--avatar-tray-bg); }
+.ai-avatar-sm, .review-head .verdict-mark.ai-avatar { flex-basis: var(--avatar-size-sm); width: var(--avatar-size-sm); height: var(--avatar-size-sm); }
+
+body {
+  isolation: isolate;
+  background: #061426;
+}
+[data-theme="light"] body { background: #edf2f5; }
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--prism-strength);
+  background:
+    radial-gradient(ellipse at 89% 4%, rgba(255, 157, 65, .96) 0, rgba(239, 105, 46, .76) 17%, transparent 43%),
+    radial-gradient(ellipse at 3% 93%, rgba(62, 201, 207, .8) 0, rgba(26, 119, 157, .46) 30%, transparent 55%),
+    radial-gradient(ellipse at 63% 74%, rgba(36, 92, 177, .74) 0, transparent 48%),
+    linear-gradient(128deg, #07182e 5%, #0b3c68 42%, #122c65 69%, #54253a 100%);
+  transition: opacity var(--duration-fast);
+}
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  left: -18vmax;
+  top: 12vh;
+  width: 115vmax;
+  height: 38vmax;
+  pointer-events: none;
+  opacity: var(--prism-strength);
+  transform: rotate(-18deg);
+  border-radius: 48%;
+  background: linear-gradient(105deg, rgba(104, 232, 226, .52), rgba(45, 132, 181, .22) 42%, rgba(18, 44, 105, .1) 66%, rgba(255, 179, 85, .32));
+  filter: blur(20px);
+  animation: prism-drift 16s ease-in-out infinite alternate;
+}
+@keyframes prism-drift {
+  to { transform: rotate(-15deg) translate3d(2vw, -2vh, 0); }
+}
+.main { background: transparent; }
+body .conversation-panel { backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* 外壳与七视图共用玻璃材质 */
+.command-bar, .rail, .rail-card, .page-head, .panel, .focus-card, .ai-card,
+.summary-row, .composer, .conversation-panel, .knowledge-entry, .empty-state,
+.drawer, .modal-panel, .task-group, .knowledge-toolbar, .knowledge-tree,
+.knowledge-list-panel, .knowledge-detail-panel, .settings-block, .settings-data {
+  background-color: var(--prism-panel-bg);
+  background-image: linear-gradient(var(--prism-text-scrim), var(--prism-text-scrim)), linear-gradient(118deg, rgba(255, 255, 255, .1), transparent 24%, transparent 74%, rgba(125, 215, 238, .04));
+  border: 1px solid rgba(var(--prism-border-rgb), .22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 24px 64px rgba(0, 8, 29, .28);
+  backdrop-filter: blur(var(--prism-blur)) saturate(135%);
+  -webkit-backdrop-filter: blur(var(--prism-blur)) saturate(135%);
+}
+.chat-empty, .plan-empty, .toast {
+  background-color: var(--prism-panel-bg);
+  background-image: linear-gradient(var(--prism-text-scrim), var(--prism-text-scrim)), linear-gradient(118deg, rgba(255, 255, 255, .1), transparent 24%, transparent 74%, rgba(125, 215, 238, .04));
+}
+.command-bar, .rail { border-radius: var(--prism-radius-panel); }
+.page-head, .panel, .focus-card, .ai-card, .summary-row, .composer,
+.conversation-panel, .task-group, .knowledge-toolbar, .knowledge-entry,
+.empty-state, .drawer { border-radius: var(--prism-radius-panel); }
+.drawer, .modal-panel { border-radius: var(--prism-radius-modal); }
+.panel-head, .card-head, .today-focus-head, .task-group .group-head, .modal-head {
+  background: rgba(113, 174, 204, .08);
+  border-radius: var(--prism-radius-panel) var(--prism-radius-panel) var(--space-0) var(--space-0);
+}
+.drawer .drawer-top, .drawer .drawer-foot, .modal-form {
+  background: transparent;
+}
+
+/* 内层只保留轻薄分组，不为每个字段叠加光效 */
+.bubble-ai, .bubble-user, .draft, .knowledge-advice, .sub-block, .review-record,
+.deliverable-box, .detail-checklist, .variant-tab, .plan-summary, .settings-block,
+.settings-data, .day-row, .timing-detail, .timing-reminder-task {
+  border-radius: var(--prism-radius-inner);
+}
+.bubble-ai, .draft, .knowledge-advice, .sub-block, .review-record,
+.deliverable-box, .detail-checklist, .variant-tab, .plan-summary, .timing-detail {
+  background-color: rgba(113, 174, 204, .08);
+  border-color: rgba(var(--prism-border-rgb), .14);
+}
+.primary-btn {
+  color: #073042;
+  background: linear-gradient(135deg, #d6ffff, #9debf0 54%, #78cddc);
+  border: 1px solid rgba(255, 255, 255, .58);
+  border-radius: var(--prism-radius-control);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 8px 22px rgba(76, 207, 221, .18);
+}
+.ghost-btn, .mini-btn, .icon-btn, .quick-chip, .variant-tab, .week-tab,
+.clarify-option, .tradeoff-option, .select-label select {
+  border-radius: var(--prism-radius-control);
+}
+.modal-backdrop, .drawer-backdrop {
+  background: rgba(4, 14, 26, .68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* 0%：纯深色实底，无背景光斑与大面积模糊 */
+html[data-prism-strength="0"] body { background: #061426; }
+html[data-theme="light"][data-prism-strength="0"] body { background: #edf2f5; }
+html[data-prism-strength="0"] body::before,
+html[data-prism-strength="0"] body::after { display: none; }
+html[data-prism-strength="0"] .command-bar,
+html[data-prism-strength="0"] .rail,
+html[data-prism-strength="0"] .rail-card,
+html[data-prism-strength="0"] .page-head,
+html[data-prism-strength="0"] .panel,
+html[data-prism-strength="0"] .focus-card,
+html[data-prism-strength="0"] .ai-card,
+html[data-prism-strength="0"] .summary-row,
+html[data-prism-strength="0"] .summary-cell,
+html[data-prism-strength="0"] .composer,
+html[data-prism-strength="0"] .conversation-panel,
+html[data-prism-strength="0"] .knowledge-entry,
+html[data-prism-strength="0"] .empty-state,
+html[data-prism-strength="0"] .drawer,
+html[data-prism-strength="0"] .modal-panel,
+html[data-prism-strength="0"] .chat-empty,
+html[data-prism-strength="0"] .plan-empty,
+html[data-prism-strength="0"] .toast,
+html[data-prism-strength="0"] .task-group,
+html[data-prism-strength="0"] .knowledge-toolbar,
+html[data-prism-strength="0"] .knowledge-tree,
+html[data-prism-strength="0"] .knowledge-list-panel,
+html[data-prism-strength="0"] .knowledge-detail-panel,
+html[data-prism-strength="0"] .settings-block,
+html[data-prism-strength="0"] .settings-data,
+html.prism-no-backdrop .command-bar,
+html.prism-no-backdrop .rail,
+html.prism-no-backdrop .rail-card,
+html.prism-no-backdrop .page-head,
+html.prism-no-backdrop .panel,
+html.prism-no-backdrop .focus-card,
+html.prism-no-backdrop .ai-card,
+html.prism-no-backdrop .summary-row,
+html.prism-no-backdrop .summary-cell,
+html.prism-no-backdrop .composer,
+html.prism-no-backdrop .conversation-panel,
+html.prism-no-backdrop .knowledge-entry,
+html.prism-no-backdrop .empty-state,
+html.prism-no-backdrop .drawer,
+html.prism-no-backdrop .modal-panel,
+html.prism-no-backdrop .chat-empty,
+html.prism-no-backdrop .plan-empty,
+html.prism-no-backdrop .toast,
+html.prism-no-backdrop .task-group,
+html.prism-no-backdrop .knowledge-toolbar,
+html.prism-no-backdrop .knowledge-tree,
+html.prism-no-backdrop .knowledge-list-panel,
+html.prism-no-backdrop .knowledge-detail-panel,
+html.prism-no-backdrop .settings-block,
+html.prism-no-backdrop .settings-data {
+  background-color: rgb(var(--prism-panel-rgb));
+  background-image: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.knowledge-layout, .planner { border-radius: var(--prism-radius-panel); }
+.prism-slider-row { display: flex; align-items: center; gap: var(--space-3); }
+.prism-slider-row input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); cursor: pointer; }
+.prism-settings output { color: var(--ink); font: var(--text-12) var(--mono); }
+
+@media (max-width: 900px) {
+  .command-bar, .rail, .page-head, .panel, .focus-card, .ai-card,
+  .conversation-panel, .drawer, .modal-panel { border-radius: var(--prism-radius-inner); }
+  body::after { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::after { animation: none; }
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}

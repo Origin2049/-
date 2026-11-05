@@ -1,0 +1,14 @@
+node_modules/
+tests/shots/
+*.log
+*.tmp
+*.bak
+*.backup
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example

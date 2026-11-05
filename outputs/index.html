@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>棱镜台 · 本地 AI 工作台</title>
+  <meta name="description" content="棱镜台：本地 AI 工作台，一句话拆成一整周，支持任务拆解、容量排期、成果审核与知识沉淀。">
+  <link rel="icon" href="assets/logo.svg">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('pwb.workbench.theme') || 'dark'; }
+    catch (e) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/prism.css">
+  <link rel="stylesheet" href="assets/relayout.css">
+  <link rel="stylesheet" href="assets/glass.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="rail">
+      <div class="brand command-brand">
+        <span class="brand-mark" aria-hidden="true"><img class="logo-mark" src="assets/logo-ui.svg" alt=""></span>
+        <div><div class="brand-name">棱镜台</div><div class="brand-sub">PRISM</div><div class="brand-slogan">一句话，拆成一整周。</div></div>
+      </div>
+      <nav class="nav" aria-label="主页面">
+        <button class="nav-item" data-route="chat">
+          <svg class="icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a3 3 0 0 1-3 3H9l-5 3v-6a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3z"/><path d="M8 9h8M8 13h5"/></svg>
+          <span class="nav-label">对话与拆解</span><span class="nav-hint">确认后写入</span>
+        </button>
+        <button class="nav-item is-active" data-route="today">
+          <svg class="icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span class="nav-label">今日焦点</span><span class="nav-hint">最多三件</span>
+        </button>
+        <button class="nav-item" data-route="tasks">
+          <svg class="icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 9h18M8 13h3M8 16h7"/></svg>
+          <span class="nav-label">进度与容量</span><span class="nav-hint">排期 / 审核</span>
+        </button>
+        <button class="nav-item" data-route="knowledge">
+          <svg class="icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a3 3 0 0 1 3-2h5v17H7a3 3 0 0 0-3 2zM20 5a3 3 0 0 0-3-2h-5v17h5a3 3 0 0 1 3 2z"/></svg>
+          <span class="nav-label">知识库</span><span class="nav-hint">三层 / 门控</span>
+        </button>
+        <button class="nav-item" data-route="settings">
+          <svg class="icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.4 1a8 8 0 0 0-1.8-1L14.4 3h-4.8l-.4 3.1a8 8 0 0 0-1.8 1l-2.4-1-2 3.4 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.4-1a8 8 0 0 0 1.8 1l.4 3.1h4.8l.4-3.1a8 8 0 0 0 1.8-1l2.4 1 2-3.4-2-1.5a7 7 0 0 0 .1-1z"/></svg>
+          <span class="nav-label">设置</span><span class="nav-hint">偏好 / 数据</span>
+        </button>
+      </nav>
+      <div class="rail-card">
+        <div class="rail-card-label"><span>本周工时</span><span class="rail-live">实时</span></div>
+        <div id="rail-capacity" class="rail-capacity"><b>0</b><span>/ 基准 48h</span></div>
+        <div class="rail-meter"><span id="rail-meter-fill"></span></div>
+        <button class="rail-link" data-route="tasks">查看排期<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="rail-note-block"><p>棱镜台 · 数据只存本机 · 每天基准 8h、加班最多 3h，超过 11h 会被拦住。</p></div>
+    </aside>
+
+    <main class="main">
+      <header class="command-bar">
+        <div class="command-view"><span>棱镜台 / </span><b id="command-view-title">今日焦点</b></div>
+        <div class="rail-foot">
+          <div class="ai-mode" id="rail-ai-mode" title="当前 AI 模式"><i></i><span>本地引擎</span></div>
+          <div class="rail-actions">
+            <button class="ghost-btn ghost-dark" data-action="settings" id="btn-settings" aria-label="设置" title="设置"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.4 1a8 8 0 0 0-1.8-1L14.4 3h-4.8l-.4 3.1a8 8 0 0 0-1.8 1l-2.4-1-2 3.4 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.4-1a8 8 0 0 0 1.8 1l.4 3.1h4.8l.4-3.1a8 8 0 0 0 1.8-1l2.4 1 2-3.4-2-1.5a7 7 0 0 0 .1-1z"/></svg><span class="action-label">设置</span></button>
+            <button class="ghost-btn ghost-dark" data-action="export" id="btn-export" aria-label="导出数据" title="导出数据"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span class="action-label">导出</span></button>
+            <button class="ghost-btn ghost-dark theme-toggle" data-action="toggle-theme" id="btn-theme" aria-label="切换浅色主题" title="切换深浅主题">
+              <svg class="icon icon-sm theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8 8 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5z"/></svg>
+              <svg class="icon icon-sm theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="action-label">主题</span>
+            </button>
+          </div>
+          <div class="rail-note">棱镜台 · 数据只存本机</div>
+        </div>
+      </header>
+
+      <section class="page" id="page-chat" hidden>
+        <header class="page-head"><div class="head-main"><div class="eyebrow">任务对话</div><h1>把想法折射成可执行计划</h1><p class="page-sub">先对齐，再执行。每个任务都可单独选择、追问与批准，确认前不会写进进度。</p></div><div class="head-meta"><span class="today-chip"></span><span class="mode-chip"><i></i>本地引擎</span></div></header>
+        <div class="chat-shell">
+          <section class="conversation-panel" aria-label="会话区">
+            <div class="panel-bar"><div class="panel-bar-title">新任务拆解</div><span class="thread-count">当前会话</span></div>
+            <div class="chat-log" id="chat-log" aria-live="polite"></div>
+            <div class="quick-row" id="quick-row"></div>
+            <form class="composer" id="composer">
+              <div class="composer-tools"><label class="attachment-btn" title="添加本地附件"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12l6-6a4 4 0 0 1 6 6l-8 8a6 6 0 0 1-8-8l8-8"/></svg>附件<input type="file" id="chat-attachment" multiple hidden></label><div id="chat-attachment-list" class="chat-attachment-list" aria-live="polite"></div></div>
+              <textarea id="chat-input" rows="3" aria-label="输入工作任务" placeholder="试着说：帮我拆解下周的产品复盘报告，总共 12 小时"></textarea>
+              <div class="composer-foot"><span class="composer-tip" id="composer-meta">0 字 · Enter 发送 · Shift+Enter 换行</span><button class="primary-btn" id="btn-send" type="submit">发送<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
+            </form>
+          </section>
+          <aside class="plan-panel" id="plan-log" aria-label="AI 工作拆解"></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-today" hidden>
+        <header class="page-head"><div class="head-main"><div class="eyebrow">今日安排</div><h1>今天，只让三件事发光</h1><p class="page-sub">进行中与返工优先，最多三件。审核中的任务不会重复催促。</p></div><div class="head-meta"><span class="today-chip"></span><span class="mode-chip"><i></i>本地引擎</span></div></header>
+        <div id="today-body" class="today-body"></div>
+      </section>
+
+      <section class="page" id="page-tasks" hidden>
+        <header class="page-head"><div class="head-main"><div class="eyebrow">周容量排期</div><h1>让计划落在真实容量里</h1><p class="page-sub">每天基准 8h、加班最多 3h；周基准 48h、上限 66h，状态与审核全程留痕。</p></div><div class="head-meta"><span class="today-chip"></span><span class="mode-chip"><i></i>本地引擎</span></div></header>
+        <div id="tasks-body"></div>
+      </section>
+
+      <section class="page" id="page-knowledge" hidden>
+        <header class="page-head"><div class="head-main"><div class="eyebrow">本地知识</div><h1>让经验进入下一次执行</h1><p class="page-sub">规范用于合规检查，技巧与案例用于推荐；来源、版本与冲突都保留证据。</p></div><div class="head-meta"><span class="mode-chip"><i></i>本地检索</span></div></header>
+        <div id="knowledge-body"></div>
+      </section>
+
+      <section class="page" id="page-settings" hidden>
+        <header class="page-head"><div class="head-main"><div class="eyebrow">偏好与数据</div><h1>把边界设清楚，再开始工作</h1><p class="page-sub">背景、容量、计时、在线模型、附件落盘与数据管理集中在这里；全部设置只存本机。</p></div><div class="head-meta"><span class="mode-chip"><i></i>本地配置</span></div></header>
+        <div id="settings-body" class="settings-page-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="drawer-root"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script src="js/util.js"></script>
+  <script src="js/prism.js"></script>
+  <script src="js/timing.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/knowledge.js"></script>
+  <script src="js/attachments.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ui-tasks.js"></script>
+  <script src="js/ui-today.js"></script>
+  <script src="js/ui-detail.js"></script>
+  <script src="js/ui-knowledge.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
